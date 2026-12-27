@@ -1,0 +1,70 @@
+{% from "app.js.jinja" import editor -%}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Север — почтовые открытки</title>
+  <link rel="icon" href="/static/star.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" nonce="{{ nonce }}">
+{{ editor(protected) }}
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/static/star.svg" alt="" width="34" height="34">Север</a>
+    <span>Почтовые открытки</span>
+  </header>
+  <main>
+    <section class="editor">
+      <h1>Письмо <br>с&nbsp;севера<span>.</span></h1>
+      <p>Выбери оттенок неба, напиши пару строк и отправь открытку по ссылке.</p>
+      <form id="composer">
+        <fieldset>
+          <legend>Время суток</legend>
+          <div class="palette">
+            <label><input type="radio" name="sky" value="dawn" checked><span>Рассвет</span></label>
+            <label><input type="radio" name="sky" value="day"><span>День</span></label>
+            <label><input type="radio" name="sky" value="night"><span>Ночь</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <label for="message">Текст открытки</label>
+          <output id="count" for="message"></output>
+        </div>
+        <textarea id="message" rows="4" maxlength="180" placeholder="Напиши пару строк…">Привет с края земли!</textarea>
+        <button id="apply" type="submit" disabled>Обновить открытку</button>
+        <button id="copy" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l4-4a5 5 0 0 0-7-7l-2.2 2.2M14 11a5 5 0 0 0-7.5-.5l-4 4a5 5 0 0 0 7 7l2.2-2.2"/></svg>
+          Скопировать ссылку
+        </button>
+        <div id="status" role="status"></div>
+        <input id="link" aria-label="Ссылка на открытку" readonly hidden>
+      </form>
+    </section>
+    <article aria-label="Открытка">
+      <div class="art" data-sky="dawn">
+        {% include "landscape.svg" %}
+      </div>
+      {% if protected %}
+      <p id="letter"></p>
+      {% else %}
+      {# Без allow-same-origin скрипт открытки не может напрямую менять DOM редактора. -#}
+      <iframe title="Текст открытки" sandbox="allow-scripts" data-url="{{ url_for('index', view='card') }}"></iframe>
+      {% endif %}
+      <footer>
+        <span>Териберка</span>
+        <img src="/static/star.svg" width="21" height="21" alt="">
+        <span>69°10′ N &nbsp;35°07′ E</span>
+      </footer>
+    </article>
+  </main>
+  {% if not protected %}
+  <dialog>
+    <p></p>
+    <button type="button" autofocus>Закрыть</button>
+  </dialog>
+  {% endif %}
+</body>
+</html>

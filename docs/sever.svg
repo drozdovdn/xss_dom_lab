@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 200" width="1120" height="200" role="img" aria-labelledby="title">
+  <title id="title">Север. Маяк на берегу Баренцева моря в сумерках</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#1b344c"/>
+      <stop offset=".63" stop-color="#547d97"/>
+      <stop offset=".98" stop-color="#ffb787"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#10293b"/>
+      <stop offset=".32" stop-color="#132f44" stop-opacity=".92"/>
+      <stop offset=".66" stop-color="#132f44" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#fff5c5" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff5c5" stop-opacity=".63"/>
+    </linearGradient>
+    <path id="star" d="M0-19 3-7 12-12 7-3 19 0 7 3 12 12 3 7 0 19-3 7-12 12-7 3-19 0-7-3-12-12-3-7Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1120v160H0z"/>
+  <circle fill="#ffdfaa" cx="713" cy="106" r="44"/>
+  <path fill="#f3c1a8" opacity=".66" d="M535 96h96l23-5h35l31 7H500zm163 16h112l-20-4h-29l-15-3h-19zm201-27h115l-20-5h-36l-11-3z"/>
+  <path fill="#49647c" d="M0 123l345-26 80 10 54-3 63 17 70-12 70 27 60-10 23 5 66-26 51 9 44-12 49 14 67-28 78 7v74H0z"/>
+  <path fill="#2a4d64" d="M0 134l469-22 60 17 39-2 91 23 99-7 48-15 80 5 60-25 34 8 73-3 67-27v81H0z"/>
+  <path fill="#27516a" d="M0 149h1120v51H0z"/>
+  <path fill="#87abbb" d="M291 151h332l-87 2zm229 12h109l-42 2zm247-9h84l-43 2zm-225 30h122l-78 3zm39-11h70l-27 2zm145 10h87l-65 3z"/>
+  <path fill="#efb590" d="M637 150h139l-89 2zm41 7h66l-39 2zm-23 7h65l-40 3zm26 9h73l-40 2zm-25 6h59l-27 2zm34 13h68l-43 2z"/>
+  <path fill="#122d42" d="M1120 95l-57 24-37-4-55 16-70-12-43 14-13 12-61 18 123 7-90 30h303z"/>
+  <path fill="#355568" d="M1120 108l-58 21-41-4-51 9 53 4 22 7 75-23zM905 146l58-8 43 23-39-4z"/>
+  <path fill="url(#beam)" d="M480 12 900 61v6L480 109z"/>
+  <g transform="translate(900 64)">
+    <path fill="#fdf2d9" d="M-11 5h22l7 55h-36z"/>
+    <path fill="#e95b3a" d="M-13 18h26l2 15h-30zM-16 46h32l2 14h-36z"/>
+    <path fill="#263e50" opacity=".4" d="M3 5h8l7 55H4z"/>
+    <path fill="#142e42" d="M-14 3h28v5h-28zM-9-6H9V5H-9zM-1-20h2v10h-2zM-2 36h4v6h-4z"/>
+    <path fill="#fff1a0" d="M-8-4h6v7h-6zM0-4h5v7H0z"/>
+    <path fill="#ed633d" d="M-13-6 0-15 13-6zM18 45l7-9h24l8 9z"/>
+    <path fill="#fbe8ca" d="M21 45h32v16H21z"/>
+    <path fill="#1d3748" d="M26 50h6v5h-6zm14 0h6v11h-6z"/>
+  </g>
+  <path fill="#122d42" d="M822 155l54-35 42 2 38-1 67 22z"/>
+  <path fill="url(#shade)" d="M0 0h1120v200H0z"/>
+  <g fill="#f9edd4">
+    <use href="#star" transform="translate(536 42) scale(.38)"/>
+    <use href="#star" transform="translate(789 28) scale(.22)"/>
+    <use href="#star" transform="translate(1031 47) scale(.3)"/>
+    <circle cx="615" cy="28" r="1.5"/><circle cx="380" cy="49" r="1.5"/>
+    <circle cx="463" cy="81" r="1.5"/><circle cx="970" cy="24" r="1.5"/>
+    <circle cx="829" cy="49" r="1.5"/><circle cx="660" cy="53" r="1.5"/>
+  </g>
+  <use href="#star" transform="translate(75 88) scale(1.47)" fill="#ff8056"/>
+  <text x="121" y="110" font-family="Georgia, serif" font-weight="bold" font-size="76" letter-spacing="-2" fill="#fff8e9">Север</text>
+  <text x="53" y="155" font-family="monospace" font-size="16" letter-spacing="3" fill="#cae0eb">FLASK  /  DOM XSS</text>
+</svg>

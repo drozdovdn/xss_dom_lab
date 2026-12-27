@@ -1,0 +1,24 @@
+{% from "app.js.jinja" import card_preview -%}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Открытка</title>
+  <style nonce="{{ nonce }}">
+    body { margin: 0; color: #233949; }
+    #letter {
+      margin: 0;
+      font: italic clamp(20px, 5vw, 29px)/1.25 Georgia, serif;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <p id="letter"></p>
+  <script nonce="{{ nonce }}">
+{{ card_preview() }}
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<svg viewBox="0 0 640 440" role="img" aria-label="Маяк на скалистом берегу Баренцева моря" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--top)"/>
+      <stop offset="1" stop-color="var(--bottom)"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v440H0z"/>
+  <circle fill="var(--sun)" cx="430" cy="170" r="95"/>
+  <g fill="#fff3db" opacity=".7">
+    <path d="M0 115h50l20-8h77l26 8h65l40 6H0zM367 177h85l18-6h109l30 7h31v5H344zM97 68h134l47 6H75z"/>
+  </g>
+  <path fill="var(--far)" d="M0 196l75 22 107-20 62 5 41 22 95 14 114-27 56 6 90-36v108H0z"/>
+  <path fill="var(--mid)" d="M340 277l69-22 60-3 84-26 46-1 41-18v81H340z"/>
+  <path fill="var(--water)" d="M0 274h640v166H0z"/>
+  <g fill="var(--sun)" opacity=".8">
+    <path d="M320 276h206l-57 3h-58l42 4h-84l30-4zm45 16h115l-92 3zm49 9h43l22 4H373zm-31 13h78l-20 4h-82zm35 16h75l-28 4H350zm-42 14h72l-84 5zm21 14h98l-39 4h-80zm-64 23h106l-54 4zm86 22h102l-48 5h-95z"/>
+  </g>
+  <g fill="#ffefdb" opacity=".7">
+    <path d="M508 290h75l-42 3zm69 23h63v3zm-285 9h83l-60 3zm237 21h82l-33 4zm-322 8h96l-46 5zm267 23h75l-28 4zm-190 42h94l-39 5zm244-26h104l-66 4z"/>
+  </g>
+  <g fill="#162f40">
+    <path d="M0 183l38 8 44 31 50 7 62 28 41 3 65 34 56 9-37 9H0z"/>
+    <path d="M0 280l109 12 51 24 48 10 38 22 60 14-99 4-22 14 39 15 129 45H0z"/>
+    <path d="M640 395l-61 7-14 13-65 25h140z"/>
+  </g>
+  <path fill="#355864" d="M0 206l86 27 60 4 58 26-72-6 79 30-97-15-41-33zm0 86 83 21 91 45-85-18 25 27-66-22z"/>
+  <g transform="translate(166 88)">
+    <path fill="#fcf1da" d="M-21 56h42l16 105h-74z"/>
+    <path fill="#dd4f32" d="M-24 76h48l5 33h-58zM-33 135h66l4 26h-74z"/>
+    <path fill="#203545" opacity=".35" d="M-21 56H1l-4 105h-34z"/>
+    <path fill="#173246" d="M-29 46h58v9h-58zm8-27h42v27h-42zM-4 114h8v13h-8zm0-55h8v12h-8z"/>
+    <path fill="#ffcd69" d="M-16 24h9v18h-9zm12 0h9v18h-9zm12 0h9v18H8z"/>
+    <path fill="#c94b34" d="M-26 20 0 1l26 19z"/>
+    <path fill="none" stroke="#173246" stroke-width="3" d="M0 8V-7M-32 48V35h64v13"/>
+    <path fill="#fcf1da" d="M31 134h48v30H31z"/>
+    <path fill="#c94b34" d="M25 136l14-17h34l14 17z"/>
+    <path fill="#173246" d="M49 148h9v16h-9zm14-5h8v8h-8z"/>
+  </g>
+  <path fill="#162f40" d="M71 244l94-4 91 12 33 34-157-16z"/>
+  <path fill="none" stroke="#21394b" stroke-width="4" stroke-linecap="round" d="M274 135q11-3 20 6 4-12 19-14m-12-24q9-2 16 6 3-9 13-11m-78 20q6 0 10 5 2-7 9-9"/>
+  <rect width="100%" height="100%" filter="url(#paper)" opacity=".16"/>
+</svg>

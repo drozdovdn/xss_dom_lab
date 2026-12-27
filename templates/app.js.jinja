@@ -1,0 +1,127 @@
+{# Код редактора для обеих версий. #}
+{% macro editor(protected) -%}
+const art = document.querySelector(".art");
+const form = document.querySelector("#composer");
+const sky = form.elements.sky;
+const message = document.querySelector("#message");
+const count = document.querySelector("#count");
+const applyButton = document.querySelector("#apply");
+const copyButton = document.querySelector("#copy");
+const statusLine = document.querySelector("#status");
+const link = document.querySelector("#link");
+
+// В форме — черновик. В saved — то, что сейчас видно на открытке.
+let saved;
+
+function openCard() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const time = params.get("sky");
+  const text = params.get("message") ?? message.defaultValue;
+
+  sky.value = ["dawn", "day", "night"].includes(time) ? time : "dawn";
+  message.value = text.slice(0, message.maxLength);
+  renderCard();
+}
+
+function renderCard() {
+  saved = { sky: sky.value, message: message.value };
+  art.dataset.sky = saved.sky;
+  showPreview(saved);
+  updateControls();
+}
+
+// Пока пользователь печатает, меняются только счётчик, кнопки и статус.
+function updateControls() {
+  const changed = sky.value !== saved.sky || message.value !== saved.message;
+  count.textContent = `${message.value.length} / ${message.maxLength}`;
+  applyButton.disabled = !changed;
+  copyButton.disabled = changed;
+  statusLine.textContent = changed ? "Изменения ещё не применены" : "";
+  link.hidden = true;
+}
+
+function applyChanges(event) {
+  event.preventDefault();
+  if (applyButton.disabled) return;
+
+  renderCard();
+  // Обновляем ссылку без перезагрузки страницы.
+  history.replaceState(null, "", "#" + new URLSearchParams(saved));
+  statusLine.textContent = "Открытка обновлена";
+}
+
+async function copyLink() {
+  const url = location.href;
+  // Пока браузер запрашивает доступ, пользователь может изменить открытку.
+  const stillCurrent = () => !copyButton.disabled && location.href === url;
+
+  try {
+    await navigator.clipboard.writeText(url);
+    if (stillCurrent()) statusLine.textContent = "Ссылка скопирована";
+  } catch {
+    if (!stillCurrent()) return;
+    // Если доступ запрещён, выделяем ссылку для ручного копирования.
+    link.value = url;
+    link.hidden = false;
+    link.select();
+    statusLine.textContent = "Скопируй выделенную ссылку";
+  }
+}
+
+{% if protected %}
+const letter = document.querySelector("#letter");
+
+function showPreview(card) {
+  letter.textContent = card.message;
+}
+{% else %}
+const dialog = document.querySelector("dialog");
+let frame = document.querySelector("iframe");
+let notified = false;
+
+function showPreview(card) {
+  // Новый iframe сбрасывает состояние предыдущей открытки.
+  const next = frame.cloneNode(false);
+  next.src = frame.dataset.url + "#" + new URLSearchParams(card);
+  frame.replaceWith(next);
+  frame = next;
+  notified = false;
+}
+
+function showNotice(event) {
+  // Отвечаем только на первое обращение текущей открытки.
+  if (event.source !== frame.contentWindow || event.origin !== "null" || notified) return;
+  const text = event.data?.notice;
+  if (typeof text !== "string") return;
+
+  notified = true;
+  dialog.querySelector("p").textContent = text.slice(0, 180);
+  dialog.showModal();
+}
+
+window.addEventListener("message", showNotice);
+dialog.querySelector("button").addEventListener("click", () => dialog.close());
+{% endif %}
+
+form.addEventListener("input", updateControls);
+form.addEventListener("submit", applyChanges);
+copyButton.addEventListener("click", copyLink);
+window.addEventListener("hashchange", openCard);
+openCard();
+{%- endmacro %}
+
+{# Только для изолированного документа в учебной версии. #}
+{% macro card_preview() -%}
+// В sandbox диалог показывает родительская страница.
+window.alert = (message) => parent.postMessage({notice: String(message)}, "*");
+
+function draw() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const letter = document.getElementById("letter");
+  const text = params.get("message") || "";
+  letter.innerHTML = text;
+}
+
+window.addEventListener("hashchange", draw);
+draw();
+{%- endmacro %}
